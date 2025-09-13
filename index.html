@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion Astrid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ffb6c1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      transition: background 1s ease;
+    }
+    .box {
+      background: white;
+      padding: 25px 35px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+      animation: pop 0.5s ease;
+    }
+    @keyframes pop {
+      0% {transform: scale(0);}
+      100% {transform: scale(1);}
+    }
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+      width: 220px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    input.error-field {
+      border-color: red;
+      animation: blink 0.3s alternate 3;
+    }
+    @keyframes blink {
+      from {border-color: red;}
+      to {border-color: #ccc;}
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff6b9a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+      display: none;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0%, 100% {transform: translateX(0);}
+      25% {transform: translateX(-5px);}
+      50% {transform: translateX(5px);}
+      75% {transform: translateX(-5px);}
+    }
+
+    /* 🎉 Styles de la page anniversaire */
+    .anniv-page {
+      display: none;
+      text-align: center;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .message {
+      max-width: 600px;
+      font-size: 20px;
+      line-height: 1.6;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      color: #fff;
+    }
+    .petal, .heart {
+      position: absolute;
+      top: -50px;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: fall linear forwards;
+    }
+    .petal {
+      background: pink;
+    }
+    .heart {
+      background: red;
+      clip-path: polygon(50% 0%, 61% 18%, 82% 18%, 91% 35%, 
+                         91% 55%, 50% 100%, 9% 55%, 9% 35%, 
+                         18% 18%, 39% 18%);
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Première page -->
+  <div class="box" id="loginBox">
+    <h2>Entre ton nom et prénom</h2>
+    <input type="text" id="lastNameInput" placeholder="Nom">
+    <br>
+    <input type="text" id="firstNameInput" placeholder="Prénom">
+    <br>
+    <button onclick="checkName()">Valider</button>
+    <div class="error" id="errorMsg">❌ Oups ! Entre le nom et le prénom de la star du jour ! 😜</div>
+  </div>
+
+  <!-- Deuxième page -->
+  <div class="anniv-page" id="annivPage">
+    <div class="message">
+      🎂🎉 <strong>Joyeux 9ème anniversaire Astrid !</strong> 🎉🎂<br><br>
+      Waouh, déjà 9 ans ! Que le temps passe vite…<br>
+      Aujourd’hui, c’est TA journée et elle doit être remplie de rires, de surprises et de plein de gâteaux 🍰 !<br>
+      Que tes rêves les plus fous deviennent réalité et que chaque instant soit rempli de magie ✨.<br>
+      Amuse-toi à fond, danse, chante, joue et profite de chaque moment !<br>
+      N’oublie jamais que tu es incroyable et que je t’aime très fort ❤.
+    </div>
+  </div>
+
+  <script>
+    function checkName() {
+      const lastNameInput = document.getElementById("lastNameInput");
+      const firstNameInput = document.getElementById("firstNameInput");
+      const lastName = lastNameInput.value.trim().toUpperCase();
+      const firstName = firstNameInput.value.trim().toUpperCase();
+      const error = document.getElementById("errorMsg");
+
+      if (lastName === "AGOHOUMBO" && firstName === "ASTRID") {
+        // Cache la première page
+        document.getElementById("loginBox").style.display = "none";
+        // Change le background
+        document.body.style.background = "linear-gradient(135deg, #ff9a9e, #ffb6c1)";
+        // Affiche la page anniversaire
+        document.getElementById("annivPage").style.display = "flex";
+        document.getElementById("annivPage").style.justifyContent = "center";
+        document.getElementById("annivPage").style.alignItems = "center";
+        // Effet texte animé
+        startAnnivEffects();
+      } else {
+        error.style.display = "block";
+        lastNameInput.classList.add("error-field");
+        firstNameInput.classList.add("error-field");
+        setTimeout(() => {
+          lastNameInput.classList.remove("error-field");
+          firstNameInput.classList.remove("error-field");
+        }, 1000);
+      }
+    }
+
+    function startAnnivEffects() {
+      // Pluie de pétales et cœurs
+      function createElement(type) {
+        const el = document.createElement("div");
+        el.classList.add(type);
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.width = el.style.height = (15 + Math.random() * 15) + "px";
+        el.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 10000);
+      }
+
+      setInterval(() => {
+        createElement("petal");
+        if (Math.random() > 0.5) createElement("heart");
+      }, 300);
+
+      // Animation écriture
+      const msgEl = document.querySelector('.message');
+      const rawHTML = msgEl.innerHTML;
+      msgEl.innerHTML = '';
+
+      const fragments = rawHTML.split(/(<br\s*\/?>|<\/?strong>|🎂🎉|🍰|✨|❤)/gi).filter(f => f !== '');
+
+      let i = 0;
+      function typeWriter() {
+        if (i < fragments.length) {
+          msgEl.innerHTML += fragments[i];
+          i++;
+          setTimeout(typeWriter, 100);
+        }
+      }
+      typeWriter();
+    }
+  </script>
+</body>
+</html>
